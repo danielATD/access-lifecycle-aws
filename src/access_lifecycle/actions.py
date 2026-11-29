@@ -80,9 +80,9 @@ def onboard(iam: Any, action: Action, log: EvidenceLog) -> None:
         )["User"]
         log.record(
             "create-user",
-            created["Arn"],
+            person.username,
             before=None,
-            after={"user": person.username, "tags": tags},
+            after={"arn": created["Arn"], "tags": tags},
             ticket=person.ticket,
             reason=action.reason,
         )
@@ -204,12 +204,15 @@ def offboard(iam: Any, action: Action, log: EvidenceLog, today: date) -> None:
         log.record("detach-user-policy", name, {"policy_arn": policy["PolicyArn"]}, None, ticket)
 
     if state.offboarded_on is None:
-        iam.tag_user(UserName=name, Tags=[
-            {"Key": iamx.TAG_OFFBOARDED_ON, "Value": today.isoformat()},
-            {"Key": iamx.TAG_OFFBOARD_REASON, "Value": _tag_safe(action.reason)},
-        ])
-        log.record("tag-offboarded", name, {iamx.TAG_OFFBOARDED_ON: None},
-                   {iamx.TAG_OFFBOARDED_ON: today.isoformat()}, ticket, reason=action.reason)
+        tags = {
+            iamx.TAG_OFFBOARDED_ON: today.isoformat(),
+            iamx.TAG_OFFBOARD_REASON: _tag_safe(action.reason),
+        }
+        if ticket:
+            tags[iamx.TAG_OFFBOARD_TICKET] = ticket
+        iam.tag_user(UserName=name, Tags=[{"Key": k, "Value": v} for k, v in tags.items()])
+        log.record("tag-offboarded", name, {iamx.TAG_OFFBOARDED_ON: None}, tags, ticket,
+                   reason=action.reason)
 
 
 def _tag_safe(text: str) -> str:
@@ -261,7 +264,7 @@ def purge_user(iam: Any, username: str, log: EvidenceLog) -> None:
     state = iamx.read_user_state(iam, iam.get_user(UserName=username)["User"])
     if not state.managed or not state.offboarded_on:
         return
-    ticket = state.tags.get(iamx.TAG_TICKET)
+    ticket = state.tags.get(iamx.TAG_OFFBOARD_TICKET)
     log.record("purge-start", username, state.summary(), None, ticket,
                reason=f"offboarded on {state.offboarded_on}")
 
@@ -303,4 +306,4 @@ def purge_user(iam: Any, username: str, log: EvidenceLog) -> None:
         log.record("remove-from-group", username, {"group": group}, None, ticket)
 
     iam.delete_user(UserName=username)
-    log.record("delete-user", state.arn, {"user": username}, None, ticket)
+    log.record("delete-user", username, {"arn": state.arn}, None, ticket)

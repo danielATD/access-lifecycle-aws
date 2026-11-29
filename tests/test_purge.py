@@ -133,3 +133,13 @@ def test_moto_does_enforce_policy_delete_conflicts(iam):
     iam.put_user_policy(UserName="x", PolicyName="p", PolicyDocument=json.dumps(iamx.DENY_ALL_DOCUMENT))
     with pytest.raises(iam.exceptions.DeleteConflictException):
         iam.delete_user(UserName="x")
+
+
+def test_purge_records_carry_the_offboarding_ticket(iam, tmp_path):
+    create_managed_user(iam, "lena.okafor", groups=())
+    log = EvidenceLog(tmp_path / "evidence.jsonl", actor="tester")
+    offboard(iam, Action("offboard", "lena.okafor", "end date reached", "IT-1140"), log, days_ago(40))
+    purge_user(iam, "lena.okafor", log)
+    purge_records = read_log(log.path)[-3:]
+    assert [r["action"] for r in purge_records] == ["purge-start", "delete-inline-policy", "delete-user"]
+    assert {r["ticket"] for r in purge_records} == {"IT-1140"}

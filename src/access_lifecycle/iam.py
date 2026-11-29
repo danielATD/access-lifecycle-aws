@@ -28,6 +28,7 @@ TAG_START_DATE = "start-date"
 TAG_TICKET = "ticket"
 TAG_OFFBOARDED_ON = "offboarded-on"
 TAG_OFFBOARD_REASON = "offboard-reason"
+TAG_OFFBOARD_TICKET = "offboard-ticket"
 DENY_POLICY_NAME = "access-lifecycle-deny-all"
 
 # The deny-all policy from the IAM User Guide page "Remove or deactivate an IAM user",

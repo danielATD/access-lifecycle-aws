@@ -61,6 +61,7 @@ def test_offboarding_leaves_no_working_access_path(iam, tmp_path):
     assert deny["Statement"] == [{"Effect": "Deny", "Action": "*", "Resource": "*"}]
     tags = iamx.user_tags(iam, "lena.okafor")
     assert tags["offboarded-on"] == TODAY.isoformat()
+    assert tags["offboard-ticket"] == "IT-1140"
 
     state = iamx.read_user_state(iam, iam.get_user(UserName="lena.okafor")["User"])
     assert state.remaining_access() == []
