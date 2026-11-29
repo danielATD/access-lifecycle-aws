@@ -48,7 +48,7 @@ def test_evidence_log_never_contains_a_secret(iam, sts, tmp_path):
 @pytest.mark.parametrize("record", [
     {"after": {"SecretAccessKey": "x"}},
     {"after": [{"password": "x"}]},
-    {"note": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"},
+    {"note": "abcdEFGHijklMNOPqrstUVWXyz0123456789/+ab"},
 ])
 def test_secret_guard_refuses_secret_looking_records(record, tmp_path):
     with pytest.raises(SecretInEvidenceError):
