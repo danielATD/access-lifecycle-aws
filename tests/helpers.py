@@ -37,7 +37,9 @@ def moto_clock(when: datetime | date) -> Iterator[None]:
     without waiting 120 days. The code under test never sees this patch.
     """
     if isinstance(when, date) and not isinstance(when, datetime):
-        when = datetime(when.year, when.month, when.day, 12, 0, tzinfo=UTC)
+        # Same time of day as now, so "N days ago" really is N whole days before
+        # the review runs, whatever the hour.
+        when = datetime.combine(when, datetime.now(UTC).timetz())
     naive = when.astimezone(UTC).replace(tzinfo=None)
     with mock.patch("moto.iam.models.utcnow", return_value=naive):
         yield
