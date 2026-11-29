@@ -1,0 +1,50 @@
+# Example roster. Every name, email and ticket here is invented.
+#
+# roles: maps a role to the IAM groups a person in that role belongs to.
+#        The tool does not create groups or their policies. They must already exist
+#        (in a real setup they would be managed as code, for example with Terraform).
+#
+# people: one entry per person who should have an IAM user.
+#   username      IAM user name (letters, digits and _+=,.@-, up to 64 characters)
+#   name          full name, for the review report
+#   email         stored in the "owner" tag
+#   role          one of the roles above
+#   start_date    YYYY-MM-DD. The user is created on or after this day.
+#   end_date      optional, YYYY-MM-DD. Access stops on this day.
+#   ticket        the onboarding ticket that approved the access
+#   offboard_ticket  optional, the ticket for the offboarding
+
+roles:
+  engineer:
+    - staff
+    - engineering
+  security:
+    - staff
+    - security-audit
+  finance:
+    - staff
+    - billing-readonly
+
+people:
+  - username: ana.rivera
+    name: Ana Rivera
+    email: ana.rivera@example.com
+    role: engineer
+    start_date: 2025-02-03
+    ticket: IT-1001
+
+  - username: tomas.ward
+    name: Tomas Ward
+    email: tomas.ward@example.com
+    role: security
+    start_date: 2025-06-16
+    ticket: IT-1017
+
+  - username: lena.okafor
+    name: Lena Okafor
+    email: lena.okafor@example.com
+    role: finance
+    start_date: 2025-09-01
+    end_date: 2026-10-31
+    ticket: IT-1032
+    offboard_ticket: IT-1140
