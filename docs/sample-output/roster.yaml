@@ -1,0 +1,84 @@
+# Invented company for the demo. Dates are relative to the day the demo ran.
+roles:
+  engineer:
+  - staff
+  - engineering
+  security:
+  - staff
+  - security-audit
+  finance:
+  - staff
+  - billing-readonly
+people:
+- username: ana.rivera
+  name: Ana Rivera
+  email: ana.rivera@larkspur.example
+  role: engineer
+  start_date: '2025-10-25'
+  ticket: IT-101
+- username: tomas.ward
+  name: Tomas Ward
+  email: tomas.ward@larkspur.example
+  role: security
+  start_date: '2025-11-14'
+  ticket: IT-104
+- username: lena.okafor
+  name: Lena Okafor
+  email: lena.okafor@larkspur.example
+  role: finance
+  start_date: '2026-02-02'
+  ticket: IT-110
+  end_date: '2026-11-27'
+  offboard_ticket: IT-188
+- username: marco.bianchi
+  name: Marco Bianchi
+  email: marco.bianchi@larkspur.example
+  role: engineer
+  start_date: '2026-03-24'
+  ticket: IT-115
+- username: chen.wei
+  name: Chen Wei
+  email: chen.wei@larkspur.example
+  role: engineer
+  start_date: '2026-05-13'
+  ticket: IT-121
+- username: fatima.zahra
+  name: Fatima Zahra
+  email: fatima.zahra@larkspur.example
+  role: finance
+  start_date: '2026-07-02'
+  ticket: IT-130
+- username: diego.ramos
+  name: Diego Ramos
+  email: diego.ramos@larkspur.example
+  role: engineer
+  start_date: '2026-01-03'
+  ticket: IT-112
+  end_date: '2026-10-15'
+  offboard_ticket: IT-171
+- username: elif.demir
+  name: Elif Demir
+  email: elif.demir@larkspur.example
+  role: engineer
+  start_date: '2026-02-22'
+  ticket: IT-118
+  end_date: '2026-11-17'
+  offboard_ticket: IT-183
+- username: priya.nair
+  name: Priya Nair
+  email: priya.nair@larkspur.example
+  role: engineer
+  start_date: '2026-11-28'
+  ticket: IT-190
+- username: sam.lee
+  name: Sam Lee
+  email: sam.lee@larkspur.example
+  role: finance
+  start_date: '2026-11-29'
+  ticket: IT-191
+- username: jonas.berg
+  name: Jonas Berg
+  email: jonas.berg@larkspur.example
+  role: security
+  start_date: '2026-12-13'
+  ticket: IT-192

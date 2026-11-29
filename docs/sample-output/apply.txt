@@ -1,0 +1,36 @@
+$ access-lifecycle apply --roster roster.yaml --yes --evidence-log evidence.jsonl
+Plan for 2026-11-29
+
+Onboard (2)
+  priya.nair: in the roster as engineer since 2026-11-28 [IT-190]
+    groups: staff, engineering
+  sam.lee: in the roster as finance since 2026-11-29 [IT-191]
+    groups: staff, billing-readonly
+
+Fix group drift (2)
+  chen.wei: extra security-audit [IT-121]
+    remove from: security-audit
+  tomas.ward: missing security-audit; extra engineering; role tag 'engineer' -> 'security' [IT-104]
+    add to: security-audit
+    remove from: engineering
+
+Offboard (2)
+  kai.hoffmann: not in the roster [no ticket]
+  lena.okafor: end date 2026-11-27 reached [IT-188]
+
+Not changed (3)
+  jonas.berg: starts on 2026-12-13, not created yet
+  ci-deploy: not in the roster and not managed by this tool, left alone (the review reports it)
+  old-contractor: not in the roster and not managed by this tool, left alone (the review reports it)
+
+6 change(s) planned.
+
+Applied:
+  onboard priya.nair: 3 change(s)
+  onboard sam.lee: 3 change(s)
+  fix-groups chen.wei: 1 change(s)
+  fix-groups tomas.ward: 3 change(s)
+  offboard kai.hoffmann: 6 change(s)
+  offboard lena.okafor: 6 change(s)
+22 change(s) written to evidence.jsonl
+(exit code 0)

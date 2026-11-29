@@ -1,0 +1,13 @@
+user,owner,managed,in_roster,offboarded_on,console,mfa,password_last_used,access_keys,groups,attached_policies,inline_policies
+ana.rivera,ana.rivera@larkspur.example,yes,yes,,yes,yes,2026-11-27,"AKIARZPUZDIKPJVV54O5 Active 60d old, last used 2026-11-26",engineering; staff,,
+chen.wei,chen.wei@larkspur.example,yes,yes,,no,no,,,engineering; staff,,
+ci-deploy,,no,no,,no,no,,"AKIARZPUZDIKFVS72V5R Active 400d old, last used 2026-05-13",,LegacyDeployAdmin,s3-everything
+elif.demir,elif.demir@larkspur.example,yes,yes,2026-11-17,no,no,,"AKIARZPUZDIKNTJNG5QR Inactive 200d old, last used never",,,access-lifecycle-deny-all
+fatima.zahra,fatima.zahra@larkspur.example,yes,yes,,yes,yes,2026-11-24,,billing-readonly; staff,,
+kai.hoffmann,kai.hoffmann@larkspur.example,yes,no,2026-11-29,no,no,,"AKIARZPUZDIKJPNPN3N4 Inactive 90d old, last used 2026-11-19",,,access-lifecycle-deny-all
+lena.okafor,lena.okafor@larkspur.example,yes,yes,2026-11-29,no,yes,,"AKIARZPUZDIKPDV7V6DI Inactive 100d old, last used never",,,access-lifecycle-deny-all
+marco.bianchi,marco.bianchi@larkspur.example,yes,yes,,no,no,,"AKIARZPUZDIKF3ZRM7PM Active 200d old, last used 2026-08-01",engineering; staff,,
+old-contractor,,no,no,,yes,no,never,,,,
+priya.nair,priya.nair@larkspur.example,yes,yes,,no,no,,,engineering; staff,,
+sam.lee,sam.lee@larkspur.example,yes,yes,,no,no,,,billing-readonly; staff,,
+tomas.ward,tomas.ward@larkspur.example,yes,yes,,yes,no,2026-11-09,,security-audit; staff,,

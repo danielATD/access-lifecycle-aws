@@ -1,0 +1,6 @@
+$ access-lifecycle purge --older-than 30d --yes --evidence-log evidence.jsonl
+Users offboarded more than 30 days ago: 1
+  diego.ramos: offboarded on 2026-10-15 (45 days ago)
+  deleted diego.ramos
+4 record(s) written to evidence.jsonl
+(exit code 0)

@@ -1,0 +1,16 @@
+$ access-lifecycle apply --roster roster.yaml --yes --evidence-log evidence.jsonl
+Plan for 2026-11-29
+
+Onboard (0)
+
+Fix group drift (0)
+
+Offboard (0)
+
+Not changed (3)
+  jonas.berg: starts on 2026-12-13, not created yet
+  ci-deploy: not in the roster and not managed by this tool, left alone (the review reports it)
+  old-contractor: not in the roster and not managed by this tool, left alone (the review reports it)
+
+Nothing to change.
+(exit code 0)
