@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ChangeUsers",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateUser",
+        "iam:DeactivateMFADevice",
+        "iam:DeleteAccessKey",
+        "iam:DeleteLoginProfile",
+        "iam:DeleteSSHPublicKey",
+        "iam:DeleteServiceSpecificCredential",
+        "iam:DeleteSigningCertificate",
+        "iam:DeleteUser",
+        "iam:DeleteUserPolicy",
+        "iam:DetachUserPolicy",
+        "iam:PutUserPolicy",
+        "iam:TagUser",
+        "iam:UpdateAccessKey",
+        "iam:UpdateSSHPublicKey",
+        "iam:UpdateServiceSpecificCredential",
+        "iam:UpdateSigningCertificate"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:user/*"
+    },
+    {
+      "Sid": "AddOnlyToRosterGroups",
+      "Effect": "Allow",
+      "Action": "iam:AddUserToGroup",
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:group/staff",
+        "arn:aws:iam::ACCOUNT_ID:group/engineering",
+        "arn:aws:iam::ACCOUNT_ID:group/security-audit",
+        "arn:aws:iam::ACCOUNT_ID:group/billing-readonly"
+      ]
+    },
+    {
+      "Sid": "RemoveFromAnyGroup",
+      "Effect": "Allow",
+      "Action": "iam:RemoveUserFromGroup",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:group/*"
+    },
+    {
+      "Sid": "DeleteVirtualMFADevicesOnPurge",
+      "Effect": "Allow",
+      "Action": "iam:DeleteVirtualMFADevice",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:mfa/*"
+    }
+  ]
+}
