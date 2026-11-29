@@ -120,4 +120,4 @@ def test_format_plan_lists_every_section(iam):
     assert "Onboard (1)" in text
     assert "Offboard (1)" in text
     assert "gone.user: not in the roster [no ticket]" in text
-    assert text.endswith("2 change(s) planned.")
+    assert text.endswith("2 action(s) planned.")

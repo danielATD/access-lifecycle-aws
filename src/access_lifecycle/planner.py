@@ -197,5 +197,5 @@ def format_plan(plan: Plan) -> str:
     if plan.is_empty:
         lines.append("Nothing to change.")
     else:
-        lines.append(f"{len(plan.actions)} change(s) planned.")
+        lines.append(f"{len(plan.actions)} action(s) planned.")
     return "\n".join(lines)

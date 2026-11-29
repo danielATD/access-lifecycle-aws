@@ -5,10 +5,10 @@ Findings: 1 critical, 3 high, 8 medium, 1 low
   [high] CONSOLE_WITHOUT_MFA old-contractor: has a console password and no MFA device
   [high] CONSOLE_WITHOUT_MFA tomas.ward: has a console password and no MFA device
   [high] USER_ADMIN_POLICY ci-deploy: managed policy LegacyDeployAdmin allows * on *
-  [medium] ACCESS_KEY_TOO_OLD ci-deploy: access key AKIARZPUZDIKFVS72V5R is 400 days old
-  [medium] ACCESS_KEY_TOO_OLD marco.bianchi: access key AKIARZPUZDIKF3ZRM7PM is 200 days old
-  [medium] CREDENTIAL_UNUSED ci-deploy: access key AKIARZPUZDIKFVS72V5R last used 200 days ago
-  [medium] CREDENTIAL_UNUSED marco.bianchi: access key AKIARZPUZDIKF3ZRM7PM last used 120 days ago
+  [medium] ACCESS_KEY_TOO_OLD ci-deploy: access key AKIARZPUZDIKGMYP63BM is 400 days old
+  [medium] ACCESS_KEY_TOO_OLD marco.bianchi: access key AKIARZPUZDIKPQF7BGXH is 200 days old
+  [medium] CREDENTIAL_UNUSED ci-deploy: access key AKIARZPUZDIKGMYP63BM last used 200 days ago
+  [medium] CREDENTIAL_UNUSED marco.bianchi: access key AKIARZPUZDIKPQF7BGXH last used 120 days ago
   [medium] CREDENTIAL_UNUSED old-contractor: console password never used, user created 300 days ago
   [medium] NOT_IN_ROSTER ci-deploy: no roster entry (not managed by this tool)
   [medium] NOT_IN_ROSTER old-contractor: no roster entry (not managed by this tool)

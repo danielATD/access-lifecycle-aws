@@ -23,7 +23,7 @@ Not changed (3)
   ci-deploy: not in the roster and not managed by this tool, left alone (the review reports it)
   old-contractor: not in the roster and not managed by this tool, left alone (the review reports it)
 
-6 change(s) planned.
+6 action(s) planned.
 
 Applied:
   onboard priya.nair: 3 change(s)
