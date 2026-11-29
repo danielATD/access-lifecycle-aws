@@ -1,5 +1,7 @@
 # access-lifecycle-aws
 
+[![ci](https://github.com/danielATD/access-lifecycle-aws/actions/workflows/ci.yml/badge.svg)](https://github.com/danielATD/access-lifecycle-aws/actions/workflows/ci.yml)
+
 A small Python command line tool that keeps AWS IAM users in line with a staff roster
 (onboarding, role changes, offboarding) and writes the evidence an access review needs.
 
